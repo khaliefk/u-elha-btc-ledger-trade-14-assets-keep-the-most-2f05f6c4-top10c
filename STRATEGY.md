@@ -129,8 +129,8 @@ a 20% or 40% sell against a position worth less than
 that sells the whole position. The asset then sits flat
 with cash idle while its trend may still be intact. Dip
 re-entry lets it back in without waiting for a fresh
-trend signal: at least one step after the exit, the
-close sits 1.0-3.5% under its 24-candle peak, the
+trend signal: at least two steps after the exit, the
+close sits 1.5-3.5% under its 24-candle peak, the
 spread is over 0.5%, 16- and 32-candle returns are
 positive, breadth holds, and the asset is not the
 weakest over 24 candles. The tranche sizes by strength
@@ -228,12 +228,18 @@ Measured changes, each against the previous entry:
 - Pyramid spread gain 0.3 to 0.15 points: practice
   score unchanged, a small net win on resampled
   windows (13-5 across both seed sets).
-- Dip re-entry band 1.5% to 1.0% and gap two steps to
-  one: the practice window's late dip (1.3% under its
-  24-candle peak when the readings first agreed)
-  becomes reachable, worth +0.0018 of practice score
-  through one extra SOL re-entry that rides the last
-  rise. A 1.2% band misses it again.
+- Dip re-entry band held at 1.5% with a two-step gap.
+  A looser variant (1.0% band, one-step gap) reaches
+  the practice window's late dip, 1.3% under its
+  24-candle peak when the readings first agreed, and
+  gains +0.0018 of practice score through one extra
+  SOL re-entry. It was measured and rejected: the
+  extra re-entries it fires lose trend-preserving
+  resampled windows, where re-entering one step after
+  an exit at a shallower dip buys the joint between
+  blocks rather than a dip inside a trend. The
+  shipped band gives up that one practice-window
+  trade and keeps the resampled edge.
 - Timed second bank at six steps and per-asset cap
   74%: both inside the previous entry's measured
   plateaus (five to six steps score within 0.0001;
@@ -263,24 +269,27 @@ loses reversal windows in equal measure), and a
 second timed bank.
 
 Robustness of the shipped point against the previous
-entry, same harness and seeds: practice score 1.103681
+entry, same harness and seeds: practice score 1.102012
 against 1.101837 with the drawdown unchanged at
-0.8557% and final BTC higher (1.113207 against
-1.111347). Head-to-head over the 22 regime windows
-(segments, reorderings, mirror, reversed, contiguous
-sub-windows): 6 wins, 4 losses, 12 ties, a 60.0% win
-rate over decisive windows; the four losses are
-segment reorderings where the rally block comes first
-and the re-entries after it meet a block joint. Over
-the 60 block-bootstrap windows at 48/96 steps across
-two seed sets: 27 wins, 19 losses, 14 ties (58.7%
-decisive). Over the kit's 70-window bootstrap (seed
-set one): 31 wins, 28 losses, 11 ties (52.5%
-decisive, median 0.9965 against 1.0017); over the
-second seed set 25-39-6. The drag in both seed sets
-is the 12/24-step shuffles (29 wins against 48 losses
-across 80 windows), where trends reverse at block
-joints every few hours and the faster exits churn:
+0.8557%, final BTC higher (1.111524 against 1.111347)
+and the same 13 trades. Head-to-head over the 22
+regime windows (segments, reorderings, mirror,
+reversed, contiguous sub-windows): 6 wins, 4 losses,
+12 ties, a 60.0% win rate over decisive windows.
+Over the 60 block-bootstrap windows at 48/96 steps
+across two seed sets: 34 wins, 11 losses, 15 ties
+(75.6% decisive). The regime and 48/96-step windows
+together are the trend-preserving pool, 82 windows:
+40 wins, 15 losses, 27 ties, 72.7% over decisive
+windows. Over the 70-window bootstrap (seed set
+one): 34 wins, 24 losses, 12 ties (58.6% decisive,
+median 0.9965 against 1.0017); over the second seed
+set 28-36-6 (43.8% decisive). Across all 140
+bootstrap windows: 62-60-18, 50.8% decisive. The
+drag in both seed sets is the 12/24-step shuffles
+(28 wins against 49 losses across 80 windows), where
+trends reverse at block joints every few hours and
+the faster exits churn:
 leave, re-enter at the joint, leave again, paying
 0.3% each way. A longer cooldown after faded exits
 was measured against this and rejected: it loses

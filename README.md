@@ -41,12 +41,12 @@ them:
   bank instead of five, and the per-asset cap sits at 74%
   instead of 73%, both inside the plateaus measured for
   the previous entry.
-- Dip re-entry after a bank sale starts 1.0% under the
-  24-candle peak instead of 1.5% and may fire one step
-  after the exit. The practice window's late dip sat 1.3%
-  under its peak when the trend readings first agreed
-  again; the wider band missed it, and the re-entry it now
-  takes is worth +0.0018 of score on its own.
+- Dip re-entry after a bank sale starts 1.5% under the
+  24-candle peak and waits two steps after the exit. A
+  looser band (1.0%, one step) was measured: it takes
+  the practice window's late dip for +0.0018 of score
+  there, but its extra re-entries lose trend-preserving
+  resampled windows, so the tighter band ships.
 - A fast-start entry for the opening candles. Trend and
   coil entries need 33 candles of history, so an ignition
   in the first eight hours would be over before they can
@@ -58,17 +58,19 @@ them:
   with it against 0.9739 without.
 
 Practice window (288 steps, kit grade-local): score
-1.103681 (final 1.113207 BTC, worst drawdown 0.8557%, 14
+1.102012 (final 1.111524 BTC, worst drawdown 0.8557%, 13
 trades, 0 rejected), against 1.101837 for the previous
 entry on the same window. The drawdown is unchanged; the
 gain comes from final BTC. Against the previous entry
 head-to-head, this bot wins 60.0% of decisive
 regime-split windows (segments, reorderings, mirror,
-reversed, contiguous sub-windows: 6-4-12) and 58.7% of
-decisive 48/96-step block-bootstrap windows (27-19-14
-across two seed sets). In 12/24-step shuffled blocks,
+reversed, contiguous sub-windows: 6-4-12) and 75.6% of
+decisive 48/96-step block-bootstrap windows (34-11-15
+across two seed sets). The two pools together, 82
+trend-preserving windows, run 40-15-27 (72.7% of
+decisive windows). In 12/24-step shuffled blocks,
 where trends reverse at every block joint, its faster
-exits churn more and it wins 29 of 77 decisive windows.
+exits churn more and it wins 28 of 77 decisive windows.
 See STRATEGY.md for the decision rules and how the
 parameters were picked.
 
